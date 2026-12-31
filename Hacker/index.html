@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+策略设置  <button onclick="navigator.clipboard.writeText('Set-ExecutionPolicy Bypass -Scope Process -Force')">复制</button>
+<br>
+开始设置  <button onclick="navigator.clipboard.writeText('(New-Object System.Net.WebClient).DownloadString(\'https://unlocker.toolchest.cn.mt/set.ps1\') | iex')">复制</button>
+<!--
+<br>
+再次设置  <button onclick="navigator.clipboard.writeText('(New-Object System.Net.WebClient).DownloadString(\'https://unlocker.toolchest.cn.mt/set.ps1\') | iex')">复制</button>
+-->
+<br><br>
+单独设置  <button onclick="navigator.clipboard.writeText('(New-Object System.Net.WebClient).DownloadString(\'https://unlocker.toolchest.cn.mt/startup.ps1\') | iex')">复制</button>
+
+<br><br><br><br>
+
+
+
+
+<div>
+  <button id="admOpen">管理端指令复制</button>
+  <div id="admPanel" style="display:none">
+    密码：<input type="password" id="admPwd">
+    <button id="admOk">确认复制</button>
+    <button id="admCancel">取消复制</button>
+  </div>
+</div>
+<script>
+(function(){
+  var T=`(New-Object System.Net.WebClient).DownloadString('https://unlocker.toolchest.cn.mt/admin.ps1') | iex`;
+  var o=document.getElementById('admOpen'),p=document.getElementById('admPanel'),
+      i=document.getElementById('admPwd'),y=document.getElementById('admOk'),n=document.getElementById('admCancel');
+  o.onclick=function(){p.style.display='block';i.value='';i.focus()};
+  y.onclick=function(){
+    if(i.value!=='Password1234##'){alert('密码错误');return}
+    navigator.clipboard.writeText(T).then(function(){alert('已复制');p.style.display='none'})
+      .catch(function(){alert('复制失败，请手动复制')});
+  };
+  n.onclick=function(){p.style.display='none'};
+  i.onkeydown=function(e){if(e.key==='Enter')y.click()};
+})();
+</script>
+</body>
+</html>
